@@ -35,10 +35,49 @@ describe "Fiestas" {
         const barbiePolitica = new Barbie( profesion = new Presidenta( aniosPresidenta = 6))
         const barbieMarciana = new Barbie( profesion = new Astronauta(misionesCumplidas = 8))
         const fiestaEpica = new Fiesta(invitados = [barbiePolitica, barbieMarciana])
+        
         assert.that(fiestaEpica.esEpica())
     }
-    test "Una fiesta vip solo pueden entrar los fashion, alan no entra" {
+    test "A una fiesta vip solo pueden entrar los fashion, alan no entra" {
         const fiestaVip = new FiestaVip(invitados = [])
+        
         assert.notThat(fiestaVip.condicionFiesta(alan))
+    }
+
+    test "A una fiesta exclusiva solo pueden entrar los que cumplan con el brillo pedido" {
+        const barbieSirena = new Barbie( profesion = new Sirena(brilloMaritimo = 40))
+        const fiestaExclusive = new FiestaExclusive(invitados = [], brilloPedido = 60)
+        
+        assert.notThat(fiestaExclusive.condicionFiesta(barbieSirena))
+    }
+    test "A una fiesta con cupo solo pueden entrar hasta que se alcance el cupo" {
+        const barbieSirena = new Barbie( profesion = new Sirena(brilloMaritimo = 40))
+        const barbiePolitica = new Barbie( profesion = new Presidenta( aniosPresidenta = 6))
+        const fiestaLimitada = new FiestaCupo(invitados = [barbieSirena,barbiePolitica], cupo = 2)
+        
+        assert.notThat(fiestaLimitada.condicionFiesta(alan))
+    }
+    test "Si invitado cumple la condicion de la fiesta, este puede entrar" {
+        const barbieSirena = new Barbie( profesion = new Sirena(brilloMaritimo = 40))
+        const fiestaLimitada = new FiestaCupo(invitados = [], cupo = 3)
+        fiestaLimitada.invitar(barbieSirena)
+        assert.equals(fiestaLimitada.tamanio(), 1)
+    }
+}
+
+describe "Grupos" {
+    test "El brillo de un grupo es la suma del brillo de todos sus integrantes, multiplicado por 2" {
+        const barbieMarciana = new Barbie( profesion = new Astronauta(misionesCumplidas = 5))
+        const barbieSirena = new Barbie( profesion = new Sirena(brilloMaritimo = 40))
+        const grupoRosa = new Grupo( integrantes = [barbieMarciana,barbieSirena])
+        
+        assert.equals(grupoRosa.brillo(), 180)
+    }
+    test "Un grupo es Fashion, si la cantidad de integrantes fashion es mayor que los que no" {
+        const barbieMarciana = new Barbie( profesion = new Astronauta(misionesCumplidas = 5))
+        const barbieSirena = new Barbie( profesion = new Sirena(brilloMaritimo = 40))
+        const grupoRosa = new Grupo( integrantes = [barbieMarciana,barbieSirena,alan])
+        
+        assert.that(grupoRosa.esFashion())
     }
 }
