@@ -1,9 +1,44 @@
-import example.pepita
+import example.*
 
-describe "group of tests for pepita" {
+describe "Barbie" {
+    test "Una Barbie sin profesion tiene brillo cero" {
+        const barbiVaga = new Barbie( profesion = new SinProfesion())
+        assert.equals(barbiVaga.brillo(), 0)
+    }
+    test "Una Barbie Presidenta con 6 años en la presidencia, tiene brillo de 130" {
+        const barbiePolitica = new Barbie( profesion = new Presidenta( aniosPresidenta = 6))
+        assert.equals(barbiePolitica.brillo(), 130)
+    }
+    test "Una Barbie Sirena con brillo de mar de 40, tiene brillo de 40" {
+        const barbieSirena = new Barbie( profesion = new Sirena(brilloMaritimo = 40))
+        assert.equals(barbieSirena.brillo(), 40)
+    }
+    test "Una Barbie Astronauta con 5 misiones cumplidas, tiene brillo de 50" {
+        const barbieMarciana = new Barbie( profesion = new Astronauta(misionesCumplidas = 5))
+        assert.equals(barbieMarciana.brillo(), 50)
+    }
+    test "Una Barbie es Fashion si su brillo es mas de cero" {
+        const barbieMarciana = new Barbie( profesion = new Astronauta(misionesCumplidas = 5))
+        assert.that(barbieMarciana.esFashion())
+    }
+}
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
-  }
+describe "Alan" {
+    test "Alan es especial su brillo es 1 y no es Fashion" {
+        assert.equals(alan.brillo(), 1)
+        assert.notThat(alan.esFashion())
+    }
+}
 
+describe "Fiestas" {
+    test "Una fiesta es epica si todos sus invitados tiene brillo mayor a 50" {
+        const barbiePolitica = new Barbie( profesion = new Presidenta( aniosPresidenta = 6))
+        const barbieMarciana = new Barbie( profesion = new Astronauta(misionesCumplidas = 8))
+        const fiestaEpica = new Fiesta(invitados = [barbiePolitica, barbieMarciana])
+        assert.that(fiestaEpica.esEpica())
+    }
+    test "Una fiesta vip solo pueden entrar los fashion, alan no entra" {
+        const fiestaVip = new FiestaVip(invitados = [])
+        assert.notThat(fiestaVip.condicionFiesta(alan))
+    }
 }

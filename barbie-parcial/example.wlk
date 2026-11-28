@@ -58,7 +58,7 @@ class SinProfesion inherits Profesion{
 class Presidenta inherits Profesion{
   var property aniosPresidenta = 0
 
-  override method brillo() = 100 + 5 * aniosPresidenta
+  override method brillo() = 100 + (5 * aniosPresidenta)
 }
 
 // Creo las Sirenas
