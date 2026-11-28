@@ -1,43 +1,8 @@
-// PARTE 1
+/* PARTE 1 */
 
-/****************************** SOLUCION PREVIA  *******************************/
-
-
-// Por consola fiestita.agregarInvitado(ariel)
-/********************************************************************************/
-
+// 2) 
 /*
-class Presidenta2 {
-  var aniosPresidenta = 0
-  method brillo() = 100 + 5 * aniosPresidenta
-}
-class Sirena2 {
-  var brillo = 60
-  method brillo() = brillo
-}
-class Astronauta2 {
-  var cantMisiones = 0
-  method brillo() = 10 * cantMisiones
-}
-object alan2 {
-  method brillo() = 1
-}
-
-class Barbie2 {
-  method brillo() = 0
-}
-class Fiesta2 {
-  const invitados = []
-  method agregarInvitado(inv) {
-  invitados.add(inv)
-}
-}
-
-const ariel2 = new Sirena2(brillo=80)
-const fiestita2 = new Fiesta2()
-
-
-  2) V o F
+  V o F
     a. Verdadero
       La solucion actual, plantea que la Barbie no tenga una profesion, no existe atributo que la relacione con una profesion.
       Sumando que para las Barbies sin profesion, el metodo  brillo() debe dar 0.
@@ -64,7 +29,7 @@ const fiestita2 = new Fiesta2()
 
 // Creo clase Barbie
 class Barbie {
-  var property profesion = new SinProfesion()
+  var property profesion
 
   method brillo() {
     return profesion.brillo()
@@ -77,12 +42,6 @@ class Barbie {
   method esFashion() {
     return self.brillo() > 0
   }
-}
-
-// Creo a Alan, lo importante que alan responda a sus metodos
-object alan {
-  method brillo() = 1
-  method esFashion() = false
 }
 
 // Creo las Profesiones
@@ -115,8 +74,13 @@ class Astronauta inherits Profesion{
   override method brillo() = 10 * misionesCumplidas
 }
 
+// Creo a Alan, lo importante que alan responda a sus metodos
+object alan {
+  method brillo() = 1
+  method esFashion() = false
+}
 
-const ari = new Barbie(profesion = new Sirena(brilloMaritimo = 80))
+const ariel = new Barbie(profesion = new Sirena(brilloMaritimo = 80))
 const fiestita1 = new Fiesta()
 
 // PARTE 2
@@ -208,8 +172,10 @@ class Grupo {
     integrantes.remove(integrante)
   }
 
+  method brilloGrupal() = integrantes.sum({i => i.brillo()}) * 2
+
   method brillo() {
-    return integrantes.sum({i => i.brillo()}) * 2
+    return self.brilloGrupal()
   }
 
   method losFashions() {
